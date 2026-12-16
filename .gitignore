@@ -1,0 +1,10 @@
+# Ignore CubeIDE transient build outputs (Prebuilt/*.elf/.bin/.hex are kept intentionally)
+Debug/
+Release/
+*.o
+*.d
+*.su
+*.cyclo
+*.map
+*.list
+.build_tmp/

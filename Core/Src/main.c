@@ -95,7 +95,7 @@ static void send_pc(const char *s)
 #else
   if (len > sizeof(u1_tx_dma)) len = sizeof(u1_tx_dma);
   uint32_t t0 = HAL_GetTick();
-  while (HAL_UART_GetState(&huart1) & HAL_UART_STATE_BUSY_TX)
+  while (huart1.gState != HAL_UART_STATE_READY)
   {
     if ((HAL_GetTick() - t0) > 25U) return;
   }
@@ -113,7 +113,7 @@ static void send_slave(const char *s)
 #else
   if (len > sizeof(u3_tx_dma)) len = sizeof(u3_tx_dma);
   uint32_t t0 = HAL_GetTick();
-  while (HAL_UART_GetState(&huart3) & HAL_UART_STATE_BUSY_TX)
+  while (huart3.gState != HAL_UART_STATE_READY)
   {
     if ((HAL_GetTick() - t0) > 25U) return;
   }
